@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickBite  | Mixed Cuisine Ordering App</title>
+
+  <!-- ✅ Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ✅ Optional custom CSS -->
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* Subtle fade animation for hero */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-white text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white shadow-md py-4 px-6 flex justify-between items-center sticky top-0 z-50">
+    <div class="flex items-center gap-2">
+      <img src="images/logo.jpg" alt="QuickBite logo" class="h-20 w-20 rounded-full">
+      <h1 class="text-2xl font-bold text-orange-500">QuickBite </h1>
+    </div>
+    <nav class="space-x-4 text-gray-700 font-medium">
+      <a href="#menu" class="hover:text-orange-500">Menu</a>
+      <a href="#cart" class="hover:text-orange-500">Cart</a>
+      <a href="#about" class="hover:text-orange-500">About</a>
+    </nav>
+  </header>
+
+  <!-- Menu Section -->
+  <section id="menu" class="p-10 bg-gray-50 fade-in">
+    <h2 class="text-3xl font-bold text-center mb-10 text-gray-800"> Mixed Cuisine Menu</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+      <!-- Menu Card Template -->
+      <div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:scale-105 transition">
+        <img src="images/sushi.jpg" alt="Sushi" class="w-full h-48 object-cover">
+        <div class="p-5 text-center">
+          <h3 class="text-xl font-semibold">Sushi Deluxe</h3>
+          <p class="text-gray-600 mt-1">Fresh salmon, tuna & avocado rolls.</p>
+          <p class="text-orange-600 font-bold mt-2">$14.99</p>
+
+          <!-- Quantity Selector -->
+          <div class="flex justify-center items-center gap-2 mt-3">
+            <button onclick="changeQty('qty-sushi', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">-</button>
+            <input id="qty-sushi" type="number" value="1" min="1" class="w-14 text-center border rounded">
+            <button onclick="changeQty('qty-sushi', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">+</button>
+          </div>
+
+          <button onclick="addToCart('Sushi Deluxe', 14.99, 'qty-sushi')" 
+                  class="mt-3 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Repeat for other dishes -->
+      <div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:scale-105 transition">
+        <img src="images/wings.jpg" alt="wings" class="w-full h-48 object-cover">
+        <div class="p-5 text-center">
+          <h3 class="text-xl font-semibold">Spicy Wings</h3>
+          <p class="text-gray-600 mt-1">Soft corn tortillas with spicy beef.</p>
+          <p class="text-orange-600 font-bold mt-2">$9.99</p>
+          <div class="flex justify-center items-center gap-2 mt-3">
+            <button onclick="changeQty('qty-tacos', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">-</button>
+            <input id="qty-tacos" type="number" value="1" min="1" class="w-14 text-center border rounded">
+            <button onclick="changeQty('qty-tacos', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">+</button>
+          </div>
+          <button onclick="addToCart('Street Tacos', 9.99, 'qty-tacos')" 
+                  class="mt-3 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:scale-105 transition">
+        <img src="images/pasta.jpg" alt="italian Pasta " class="w-full h-48 object-cover">
+        <div class="p-5 text-center">
+          <h3 class="text-xl font-semibold">Creamy Alfredo</h3>
+          <p class="text-gray-600 mt-1">Rich pasta with parmesan sauce.</p>
+          <p class="text-orange-600 font-bold mt-2">$12.49</p>
+          <div class="flex justify-center items-center gap-2 mt-3">
+            <button onclick="changeQty('qty-pasta', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">-</button>
+            <input id="qty-pasta" type="number" value="1" min="1" class="w-14 text-center border rounded">
+            <button onclick="changeQty('qty-pasta', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">+</button>
+          </div>
+          <button onclick="addToCart('Creamy Alfredo', 12.49, 'qty-pasta')" 
+                  class="mt-3 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+
+      <div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:scale-105 transition">
+        <img src="images/Burger.jpg" alt="Cheese Burger " class="w-full h-48 object-cover">
+        <div class="p-5 text-center">
+          <h3 class="text-xl font-semibold">Cheese Burger</h3>
+          <p class="text-gray-600 mt-1">Juicy grilled beef patty, melted cheese & special sauce.</p>
+          <p class="text-orange-600 font-bold mt-2">$12.99</p>
+          <div class="flex justify-center items-center gap-2 mt-3">
+            <button onclick="changeQty('qty-burger', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">-</button>
+            <input id="qty-burger" type="number" value="1" min="1" class="w-14 text-center border rounded">
+            <button onclick="changeQty('qty-burger', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">+</button>
+          </div>
+          <button onclick="addToCart('Cheese Burger', 12.99, 'qty-burger')" 
+                  class="mt-3 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+<div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:scale-105 transition">
+        <img src="images/garlicbread.jpg" alt="Garlic Bread " class="w-full h-48 object-cover">
+        <div class="p-5 text-center">
+          <h3 class="text-xl font-semibold">Cheesy Garlic Bread</h3>
+          <p class="text-gray-600 mt-1">Oven-toasted baguette brushed with garlic butter and herbs.</p>
+          <p class="text-orange-600 font-bold mt-2">$8.49</p>
+          <div class="flex justify-center items-center gap-2 mt-3">
+            <button onclick="changeQty('qty-garlicbread', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">-</button>
+            <input id="qty-garlic_bread" type="number" value="1" min="1" class="w-14 text-center border rounded">
+            <button onclick="changeQty('qty-garlic_bread', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">+</button>
+          </div>
+          <button 
+          onclick="addToCart('Cheesy Garlic Bread', 12.99, 'qty-garlic_bread')" 
+          class="mt-3 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">  
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+<div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:scale-105 transition">
+        <img src="images/onionrings.jpg" alt="onionrings " class="w-full h-48 object-cover">
+        <div class="p-5 text-center">
+          <h3 class="text-xl font-semibold">Onion Rings</h3>
+          <p class="text-gray-600 mt-1">Crispy golden onion rings coated in a seasoned batter, fried to perfection for the ultimate crunch.</p>
+          <p class="text-orange-600 font-bold mt-2">$9.99</p>
+          <div class="flex justify-center items-center gap-2 mt-3">
+            <button onclick="changeQty('qty-onion_rings', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">-</button>
+            <input id="qty-onion_rings" type="number" value="1" min="1" class="w-14 text-center border rounded">
+            <button onclick="changeQty('qty-onion_rings', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">+</button>
+          </div>
+          <button 
+          onclick="addToCart('Onion Rings', 9.99, 'qty-onion_rings')" 
+          class="mt-3 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">  
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:scale-105 transition">
+  <img src="images/pizza.jpg" alt="Margherita Pizza" class="w-full h-48 object-cover">
+  <div class="p-5 text-center">
+    <h3 class="text-xl font-semibold">Margherita Pizza</h3>
+    <p class="text-gray-600 mt-1">Classic wood-fired pizza topped with mozzarella, basil, and tomato sauce.</p>
+    <p class="text-orange-600 font-bold mt-2">$13.99</p>
+    <div class="flex justify-center items-center gap-2 mt-3">
+      <button onclick="changeQty('qty-pizza', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">-</button>
+      <input id="qty-pizza" type="number" value="1" min="1" class="w-14 text-center border rounded">
+      <button onclick="changeQty('qty-pizza', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">+</button>
+    </div>
+    <button 
+      onclick="addToCart('Margherita Pizza', 13.99, 'qty-pizza')" 
+      class="mt-3 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:scale-105 transition">
+  <img src="images/salad.jpg" alt="Greek Salad" class="w-full h-48 object-cover">
+  <div class="p-5 text-center">
+    <h3 class="text-xl font-semibold">Greek Salad</h3>
+    <p class="text-gray-600 mt-1">Fresh lettuce, olives, feta cheese, and cherry tomatoes tossed in olive oil dressing.</p>
+    <p class="text-orange-600 font-bold mt-2">$9.49</p>
+    <div class="flex justify-center items-center gap-2 mt-3">
+      <button onclick="changeQty('qty-salad', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">-</button>
+      <input id="qty-salad" type="number" value="1" min="1" class="w-14 text-center border rounded">
+      <button onclick="changeQty('qty-salad', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">+</button>
+    </div>
+    <button 
+      onclick="addToCart('Greek Salad', 9.49, 'qty-salad')" 
+      class="mt-3 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+<div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:scale-105 transition">
+  <img src="images/fries.jpg" alt="Loaded Fries" class="w-full h-48 object-cover">
+  <div class="p-5 text-center">
+    <h3 class="text-xl font-semibold">Loaded Fries</h3>
+    <p class="text-gray-600 mt-1">Golden fries topped with melted cheese, jalapeños, and spicy ranch drizzle.</p>
+    <p class="text-orange-600 font-bold mt-2">$8.99</p>
+    <div class="flex justify-center items-center gap-2 mt-3">
+      <button onclick="changeQty('qty-fries', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">-</button>
+      <input id="qty-fries" type="number" value="1" min="1" class="w-14 text-center border rounded">
+      <button onclick="changeQty('qty-fries', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">+</button>
+    </div>
+    <button 
+      onclick="addToCart('Loaded Fries', 8.99, 'qty-fries')" 
+      class="mt-3 bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition">
+      Add to Cart
+    </button>
+  </div>
+</div>
+  </section>
+
+  <!-- Cart Section -->
+  <section id="cart" class="bg-white py-16 px-8">
+    <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">🛒 Your Cart</h2>
+    <div class="max-w-lg mx-auto bg-gray-100 rounded-2xl shadow-md p-6">
+      <div id="cart-items" class="space-y-3"></div>
+      <div id="cart-total" class="text-xl font-semibold text-right text-gray-800 mt-4">Total: $0.00</div>
+    </div>
+  </section>
+
+  <button 
+  onclick="checkout()" 
+  class="mt-4 w-full bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 transition">
+  Proceed to Checkout
+  
+</button>
+
+<!-- About Section -->
+<section id="about" class="bg-orange-50 py-20 px-8">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10">
+
+    <!-- Text Section -->
+    <div class="md:w-1/2 text-center md:text-left space-y-6">
+      <h2 class="text-4xl font-bold text-orange-600 mb-4">About QuickBite ⚡</h2>
+      
+      <!-- Story -->
+      <div>
+        <h3 class="text-2xl font-semibold text-gray-800 mb-2">🍽️ Our Story</h3>
+        <p class="text-gray-700 leading-relaxed">
+          QuickBite was born out of one simple idea — that good food should be fast, easy, 
+          and accessible to everyone. Whether you’re a busy professional, a student cramming 
+          for exams, or a family craving something delicious, we’ve got you covered. 
+          What started as a small local delivery service has now grown into a global network 
+          of food lovers and top-rated restaurants.
+        </p>
+      </div>
+
+      <!-- Mission -->
+      <div>
+        <h3 class="text-2xl font-semibold text-gray-800 mb-2">🚀 Our Mission</h3>
+        <p class="text-gray-700 leading-relaxed">
+          We’re on a mission to make every meal moment count. With QuickBite, 
+          ordering your favorite dishes is as quick as a click. 
+          From comforting classics to bold global flavors, 
+          we connect hungry hearts with the best food around — 
+          always fresh, always fast, always satisfying.
+        </p>
+      </div>
+
+      <!-- What We Offer -->
+      <div>
+        <h3 class="text-2xl font-semibold text-gray-800 mb-2">🌎 What We Offer</h3>
+        <ul class="text-gray-700 leading-relaxed list-disc list-inside">
+          <li>Curated menu from trusted restaurants and chefs</li>
+          <li>Lightning-fast delivery powered by smart logistics</li>
+          <li>Seamless ordering experience with our interactive app</li>
+          <li>Exclusive deals, combos, and seasonal menus</li>
+        </ul>
+      </div>
+
+      <!-- Closing Line -->
+      <p class="text-lg text-gray-800 font-medium mt-6">
+        Because when hunger strikes, there’s only one name you need to remember — 
+        <span class="text-orange-600 font-bold">QuickBite ⚡</span>.
+      </p>
+    </div>
+
+    <!-- Video Section -->
+    <div class="md:w-1/2 flex justify-center">
+      <video controls autoplay loop muted class="rounded-2xl shadow-2xl w-full max-w-md">
+        <source src="videos/quickbitevideo.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+</section>
+
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center py-4">
+    <p>© 2025 QuickBite — Created by NABIH .</p>
+  </footer>
+
+  <!-- JavaScript: Cart Functionality -->
+  <script>
+    const cart = [];
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+
+    function changeQty(id, amount) {
+      const input = document.getElementById(id);
+      let value = parseInt(input.value) + amount;
+      if (value < 1) value = 1;
+      input.value = value;
+    }
+
+    function addToCart(name, price, qtyId) {
+      const qtyInput = document.getElementById(qtyId);
+      const quantity = parseInt(qtyInput.value);
+
+      if (quantity <= 0) return alert("Please enter a valid quantity!");
+
+      const existingItem = cart.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({ name, price, quantity });
+      }
+      updateCart();
+      qtyInput.value = 1;
+    }
+
+    function updateCart() {
+      cartItems.innerHTML = '';
+      let total = 0;
+
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        cartItems.innerHTML += `
+          <div class="flex justify-between items-center border-b py-2">
+            <span>${item.name} x${item.quantity}</span>
+            <span>$${itemTotal.toFixed(2)}</span>
+          </div>`;
+      });
+
+      cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+    }
+    function checkout() {
+  if (cart.length === 0) return alert("Your cart is empty!");
+  alert("Thank you for your order! Your total is $" + 
+        cart.reduce((sum, i) => sum + i.price * i.quantity, 0).toFixed(2));
+  cart.length = 0; // clears cart
+  updateCart();
+}
+  </script>
+<!-- Chat Popup -->
+<div id="chat-bubble" 
+     class="fixed bottom-6 right-6 bg-orange-500 text-white rounded-full w-14 h-14 flex items-center justify-center shadow-lg cursor-pointer hover:bg-orange-600 transition z-50">
+  💬
+</div>
+
+<div id="chat-window" 
+     class="hidden fixed bottom-20 right-6 bg-white border border-gray-300 rounded-2xl shadow-xl w-72 p-4 z-50">
+  <div class="flex justify-between items-center mb-3">
+    <h3 class="font-semibold text-orange-600">QuickBite Chat</h3>
+    <button id="close-chat" class="text-gray-500 hover:text-red-500 font-bold">×</button>
+  </div>
+  
+  <div id="chat-content" class="text-gray-700 text-sm mb-3">
+    👋 Hi there! How can I help you today?
+  </div>
+
+  <input type="text" id="chat-input" 
+         placeholder="Type your message..." 
+         class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
+  
+  <button id="send-chat" 
+          class="w-full mt-2 bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 text-sm transition">
+    Send
+  </button>
+</div>
+
+<!-- Chat Script -->
+<script>
+  const chatBubble = document.getElementById("chat-bubble");
+  const chatWindow = document.getElementById("chat-window");
+  const closeChat = document.getElementById("close-chat");
+  const sendChat = document.getElementById("send-chat");
+  const chatInput = document.getElementById("chat-input");
+  const chatContent = document.getElementById("chat-content");
+
+  // Auto-show chat bubble after 3 seconds
+  setTimeout(() => {
+    chatBubble.classList.add("animate-bounce");
+    chatBubble.style.display = "flex";
+  }, 3000);
+
+  // Open chat window
+  chatBubble.addEventListener("click", () => {
+    chatWindow.classList.remove("hidden");
+    chatBubble.classList.add("hidden");
+  });
+
+  // Close chat window
+  closeChat.addEventListener("click", () => {
+    chatWindow.classList.add("hidden");
+    chatBubble.classList.remove("hidden");
+  });
+
+  // Send message (simple simulation)
+  sendChat.addEventListener("click", () => {
+    const msg = chatInput.value.trim();
+    if (!msg) return;
+    
+    const userMsg = document.createElement("p");
+    userMsg.className = "text-gray-800 bg-gray-100 p-2 rounded-lg mb-2 text-sm";
+    userMsg.textContent = "You: " + msg;
+    
+    chatContent.appendChild(userMsg);
+    chatInput.value = "";
+
+    // Auto-response
+    const botReply = document.createElement("p");
+    botReply.className = "text-orange-600 p-2 rounded-lg bg-orange-50 text-sm";
+    botReply.textContent = "QuickBite Bot: Thanks for reaching out! We'll assist you shortly.";
+    
+    setTimeout(() => chatContent.appendChild(botReply), 800);
+  });
+</script>
+
+
+
+</body>
+</html>
